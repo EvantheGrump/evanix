@@ -11,10 +11,16 @@
 
 
   environment.systemPackages = with pkgs; [
+
+    # Terminal
     wget
     nixfmt
     git
     gh
+
+
+    # GUI
+    pavucontrol
   ];
 
 
