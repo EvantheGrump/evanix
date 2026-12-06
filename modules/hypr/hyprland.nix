@@ -3,7 +3,7 @@
 {
    environment.systemPackages = with pkgs; [
      hyprland
-     wl-copy
+     wl-clipboard
    ];
 
 }
