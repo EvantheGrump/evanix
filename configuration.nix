@@ -12,6 +12,7 @@
       ./modules/software.nix
       ./modules/stow.nix
       ./modules/hypr/hyprland.nix
+      ./modules/kitty.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
