@@ -1,0 +1,18 @@
+# Nix build outputs and symlinks
+result
+result-*
+
+# Editor and IDE swap/cache files
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# OS-specific files
+.DS_Store
+
+# Common local secrets (if not using sops-nix or agenix)
+*.env
+secrets.yaml
+secrets.json
