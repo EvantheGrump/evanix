@@ -26,7 +26,7 @@ hl.monitor({
     scale    = "auto",
 })
 
-require("monitors")
+require("lua-modules/monitors")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -352,4 +352,4 @@ hl.window_rule({
 })
 
 
-require("matrix")
+require("lua-modules/matrix")
