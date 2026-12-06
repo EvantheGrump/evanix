@@ -1,0 +1,318 @@
+# This is an example Hyprland config file.
+#
+# Refer to the wiki for more information.
+
+#
+# Please note not all available settings / options are set here.
+# For a full list, see the wiki
+#
+
+# See https://wiki.hyprland.org/Configuring/Monitors/
+# monitor=,preferred,auto,auto,mirror,DP-4
+monitor=,preferred,auto,2
+monitor=DP-3,preferred,auto-up,1
+
+xwayland {
+  force_zero_scaling = true
+}
+
+debug:disable_logs = true
+debug:enable_stdout_logs = false
+# # See https://wiki.hyprland.org/Configuring/Keywords/ for more
+
+# Execute your favorite apps at launch
+exec-once = wl-paste --type text --watch cliphist store #Stores only text data
+exec-once = wl-paste --type image --watch cliphist store #Stores only image data
+exec-once = waybar
+exec-once = /usr/libexec/polkit-gnome-authentication-agent-1
+exec-once = hypridle
+exec-once = albert
+exec-once = fcitx5 -d
+exec-once = foot --server
+exec-once = xrdb -load ~/.Xresources
+exec-once = swww-daemon
+exec-once = hyprsunset -t 3000
+exec-once = swaync
+exec-once = systemctl --user start hyprpolkitagent.service
+# Source a file (multi-file configs)
+# source = ~/.config/hypr/myColors.conf
+
+# Set programs that you use
+$terminal = footclient
+$fileManager = dolphin
+$menu = wofi --show drun
+
+# Some default env vars.
+env = XCURSOR_SIZE,18
+env = HYPRCURSOR_SIZE,18
+env = QT_QPA_PLATFORMTHEME,qt6ct # change to qt6ct if you have that
+env = GTK_THEME,Adwaita:dark
+env = PAGER,most
+
+cursor {
+    sync_gsettings_theme = no
+}
+
+# For all categories, see https://wiki.hyprland.org/Configuring/Variables/
+input {
+    kb_layout = us
+    kb_variant =
+    kb_model =
+    kb_options = compose:ralt
+    kb_rules =
+
+    follow_mouse = 1
+
+    touchpad {
+        disable_while_typing = 0
+        natural_scroll = true
+        clickfinger_behavior = 1
+    }
+
+
+    sensitivity = 0 # -1.0 - 1.0, 0 means no modification.
+}
+
+general {
+    # See https://wiki.hyprland.org/Configuring/Variables/ for more
+
+    gaps_in = 1
+    gaps_out = 0
+    border_size = 1
+    col.active_border = rgba(33ccffee) rgba(00ff99ee) 45deg
+    col.inactive_border = rgba(595959aa)
+
+    layout = dwindle
+
+    # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
+    allow_tearing = false
+}
+
+decoration {
+    # See https://wiki.hyprland.org/Configuring/Variables/ for more
+
+    rounding = 10
+
+    blur {
+        enabled = false
+        size = 3
+        passes = 1
+        
+        vibrancy = 0.1696
+    }
+}
+
+animations {
+    enabled = false
+
+    # Some default animations, see https://wiki.hyprland.org/Configuring/Animations/ for more
+
+    bezier = myBezier, 0.05, 0.9, 0.1, 1.05
+
+    animation = windows, 1, 7, myBezier
+    animation = windowsOut, 1, 7, default, popin 80%
+    animation = border, 1, 10, default
+    animation = borderangle, 1, 8, default
+    animation = fade, 1, 7, default
+    animation = workspaces, 1, 6, default
+}
+
+dwindle {
+    # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
+    pseudotile = true # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
+    preserve_split = true # you probably want this
+}
+
+master {
+    # See https://wiki.hyprland.org/Configuring/Master-Layout/ for more
+    new_status = master
+}
+
+gestures {
+    # See https://wiki.hyprland.org/Configuring/Variables/ for more
+    workspace_swipe = true
+}
+
+misc {
+    # See https://wiki.hyprland.org/Configuring/Variables/ for more
+    force_default_wallpaper = 1 # Set to 0 or 1 to disable the anime mascot wallpapers
+		initial_workspace_tracking = 0
+		font_family = JetBrainsMono Nerd Font
+}
+
+# Example per-device config
+# See https://wiki.hyprland.org/Configuring/Keywords/#per-device-input-configs for more
+device {
+	 name = instant-usb-optical-mouse
+	 sensitivity = -0.7
+	 accel_profile = flat
+}
+
+device {
+	 name = pixart-microsoft-usb-optical-mouse
+	 sensitivity = -0.8
+	 accel_profile = flat
+}
+# Example windowrule v1
+# windowrule = float, ^(kitty)$
+# Example windowrule v2
+# windowrulev2 = float,class:^(kitty)$
+# windowrulev2 = size 50% 50%,nofocus,pin,class:^(kitty)$
+# windowrulev2 = pin,class:^(kitty)$
+# windowrulev2 = center,class:^(kitty)$
+# See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
+windowrulev2 = suppressevent maximize, class:.* # You'll probably like this.
+windowrulev2 = suppressevent fullscreen maximize, class:ghidraRun
+# Flameshot rules
+## important
+windowrulev2=float,class:flameshot
+windowrulev2=monitor 0,class:flameshot
+windowrulev2=move 0 0,class:flameshot
+## visual
+windowrulev2=noanim,class:flameshot
+windowrulev2=noborder,class:flameshot
+windowrulev2=rounding 0,class:flameshot
+
+# See https://wiki.hyprland.org/Configuring/Keywords/ for more
+$mainMod = SUPER
+
+# Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
+bind = $mainMod, Q, exec, $terminal
+# bind = $mainMod SHIFT, Q, exec, $terminal start -- zellij
+# bind = $mainMod, Q, exec, $terminal start -- zellij
+bind = $mainMod, C, killactive,
+bind = $mainMod SHIFT, L, exit,
+bind = $mainMod, E, exec, $fileManager
+bind = $mainMod, V, togglefloating,
+bind = $mainMod, R, exec, $menu
+bind = $mainMod, P, pseudo, # dwindle
+bind = $mainMod, J, togglesplit, # dwindle
+bind = $mainMod, F, exec, flatpak run io.gitlab.librewolf-community -P Default
+bind = $mainMod SHIFT, F, exec, flatpak run io.gitlab.librewolf-community -P Developer
+bind = SHIFT ALT, F, exec, flatpak run io.gitlab.librewolf-community -P Cardiff
+bind = CTRL_SHIFT, F, exec, flatpak run io.gitlab.librewolf-community -P Entertainment
+
+# Move focus with mainMod + arrow keys
+bind = $mainMod, left, movefocus, l
+bind = $mainMod, right, movefocus, r
+bind = $mainMod, up, movefocus, u
+bind = $mainMod, down, movefocus, d
+
+# Switch workspaces with mainMod + [0-9]
+bind = $mainMod, 1, workspace, 1
+bind = $mainMod, 2, workspace, 2
+bind = $mainMod, 3, workspace, 3
+bind = $mainMod, 4, workspace, 4
+bind = $mainMod, 5, workspace, 5
+bind = $mainMod, 6, workspace, 6
+bind = $mainMod, 7, workspace, 7
+bind = $mainMod, 8, workspace, 8
+bind = $mainMod, 9, workspace, 9
+bind = $mainMod, 0, workspace, 10
+
+# Move active window to a workspace with mainMod + SHIFT + [0-9]
+bind = $mainMod SHIFT, 1, movetoworkspace, 1
+bind = $mainMod SHIFT, 2, movetoworkspace, 2
+bind = $mainMod SHIFT, 3, movetoworkspace, 3
+bind = $mainMod SHIFT, 4, movetoworkspace, 4
+bind = $mainMod SHIFT, 5, movetoworkspace, 5
+bind = $mainMod SHIFT, 6, movetoworkspace, 6
+bind = $mainMod SHIFT, 7, movetoworkspace, 7
+bind = $mainMod SHIFT, 8, movetoworkspace, 8
+bind = $mainMod SHIFT, 9, movetoworkspace, 9
+bind = $mainMod SHIFT, 0, movetoworkspace, 10
+
+# Example special workspace (scratchpad)
+bind = $mainMod, S, togglespecialworkspace, magic
+bind = $mainMod SHIFT, S, movetoworkspace, special:magic
+
+# Scroll through existing workspaces with mainMod + scroll
+bind = $mainMod, mouse_down, workspace, e+1
+bind = $mainMod, mouse_up, workspace, e-1
+
+# Move/resize windows with mainMod + LMB/RMB and dragging
+bindm = $mainMod, mouse:272, movewindow
+bindm = $mainMod, mouse:273, resizewindow
+
+bind = $mainMod SHIFT, right, resizeactive, 30 0
+bind = $mainMod SHIFT, left, resizeactive, -30 0
+bind = $mainMod SHIFT, up, resizeactive, 0 -30
+bind = $mainMod SHIFT, down, resizeactive, 0 30
+
+# Move window with mainMod + alt + arrow keys
+bind = $mainMod ALT, left, movewindow, l
+bind = $mainMod ALT, right, movewindow, r
+bind = $mainMod ALT, up, swapwindow, u
+bind = $mainMod ALT, down, swapwindow, d
+
+# Change brightness with special keys
+bind=,XF86MonBrightnessDown,exec,brightnessctl set 5%-
+bind=SHIFT, XF86MonBrightnessDown, exec, brightnessctl set 1%-
+bind=,XF86MonBrightnessUp,exec,brightnessctl set +5% 
+bind=SHIFT, XF86MonBrightnessUp, exec, brightnessctl set +1%
+
+# Take screenshot with PrintScreen
+# bind = , Print, exec, flameshot gui
+bind = , Print, exec, grim -g "$(slurp -d)" - | wl-copy 
+bind = $mainMod, Print, exec, grim - | wl-copy
+
+# Volume control with special keys
+bind=,XF86AudioMute,exec,pactl set-sink-mute @DEFAULT_SINK@ toggle
+bind=,XF86AudioLowerVolume,exec,pactl set-sink-volume @DEFAULT_SINK@ -5%
+bind=SHIFT, XF86AudioLowerVolume, exec, pactl set-sink-volume @DEFAULT_SINK@ -1%
+bind=,XF86AudioRaiseVolume,exec,pactl set-sink-volume @DEFAULT_SINK@ +5%
+bind=SHIFT, XF86AudioRaiseVolume, exec, pactl set-sink-volume @DEFAULT_SINK@ +1%
+
+# Media control with special keys
+bind=,XF86AudioPlay,exec,playerctl play-pause
+bind=,XF86AudioNext,exec,playerctl next
+bind=,XF86AudioPrev,exec,playerctl previous
+
+# Clipboard manager
+bind= SUPER_SHIFT, V, exec, cliphist list | wofi --dmenu | cliphist decode | wl-copy
+bind= SUPER_SHIFT, P, exec, cliphist wipe
+
+bind = $mainMod, B, exec, killall -SIGUSR1 waybar
+bind = $mainMod, A, exec, nwg-drawer
+bind = $mainMod, L, exec, swaylock -i $(swww query | awk 'NR==1{ print $8 }')
+bind = ALT SHIFT, L, exec, hyprlock
+bind = $mainMod, SPACE, exec, albert show
+bind = $mainMod, T, exec, flatpak run org.mozilla.Thunderbird
+bind = $mainMod, M, exec, swaync-client -t -sw
+
+# Focus monitors
+bind = $mainMod, Tab, focusmonitor, +1
+bind = $mainMod SHIFT, Tab, focusmonitor, -1
+
+bind = ALT, Tab, cyclenext
+bind = ALT, Tab, bringactivetotop
+bind = ALT SHIFT, Tab, cyclenext, prev
+bind = ALT SHIFT, Tab, bringactivetotop
+
+# Fullscreen shortcut with mainmod and return
+bind = $mainMod, Return, fullscreen, 1
+bind = $mainMod SHIFT, Return, fullscreen
+
+# Secret wallpaper
+bind = ALT SHIFT, 1, exec, swww img ~/.config/assets/background.gif -t none
+bind = ALT SHIFT, 2, exec, swww img ~/.config/assets/background.png -t none
+bind = ALT SHIFT, 3, exec, swww img ~/.config/assets/RIM.png -t none
+bind = ALT SHIFT, 4, exec, swww img ~/.config/assets/RIM1.png -t none
+bind = ALT SHIFT, 5, exec, swww img ~/.config/assets/mandarin.png -t none
+bind = ALT SHIFT, 6, exec, swww img ~/.config/assets/slave.png -t none
+
+
+
+plugin {
+    hyprexpo {
+        columns = 3
+        gap_size = 5
+        bg_col = rgb(111111)
+        workspace_method = center current # [center/first] [workspace] e.g. first 1 or center m+1
+
+        enable_gesture = true # laptop touchpad
+        gesture_fingers = 3  # 3 or 4
+        gesture_distance = 300 # how far is the "max"
+        gesture_positive = true # positive = swipe down. Negative = swipe up.
+    }
+}
