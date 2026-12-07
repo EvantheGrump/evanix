@@ -9,15 +9,21 @@
       url = "github:OpenGamingCollective/ScopeBuddy";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    elephant.url = "github:abenz1267/elephant";
+    walker = {
+      url = "github:abenz1267/walker";
+      inputs.elephant.follows = "elephant";
+    };
 
   };
 
-  outputs = { self, nixpkgs, chaotic, scopebuddy, ... }@inputs: {
+  outputs = { self, nixpkgs, chaotic, scopebuddy, walker, ... }@inputs: {
     nixosConfigurations.evanix = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules = [
         ./configuration.nix
         chaotic.nixosModules.default
+        walker.nixosModules.default
       ];
     };
   };

@@ -21,6 +21,7 @@
 
     # GUI
     pavucontrol
+    tonearm
   ];
 
 

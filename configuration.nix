@@ -24,6 +24,7 @@
       ./modules/gaming.nix
       ./modules/ironbar.nix
       ./modules/fonts.nix
+      ./modules/walker.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

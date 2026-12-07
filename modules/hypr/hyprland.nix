@@ -12,7 +12,9 @@
    environment.systemPackages = with pkgs; [
      hyprland
      wl-clipboard
+     playerctl
    ];
+
 
 }
 

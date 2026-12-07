@@ -1,11 +1,10 @@
 { config, pkgs, ... }:
 
 {
-   environment.systemPackages = with pkgs; [
-     nerd-fonts-blex-mono
-   ];
-
-
+  fonts.packages = with pkgs; [
+    ibm-plex
+    nerd-fonts.blex-mono
+  ];
 }
 
 
