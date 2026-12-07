@@ -20,10 +20,6 @@
       ./modules/hypr/hyprland.nix
       ./modules/kitty.nix
       ./modules/gaming.nix
-
-
-
-      ./evan.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
