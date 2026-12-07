@@ -1,7 +1,14 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
-programs.walker.enable = true;
+  environment.systemPackages = with pkgs; [
+    walker
+    elephant
+    adwaita-icon-theme
+    hicolor-icon-theme
+  ];
+
+
 }
 
 

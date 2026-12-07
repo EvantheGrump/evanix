@@ -53,6 +53,14 @@ local browser     = "firefox"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
+hl.on("hyprland.start", function()
+    hl.exec_cmd("elephant")
+    hl.exec_cmd("walker --gapplication-service")
+    hl.exec_cmd("swaync")
+    hl.exec_cmd("ironbar")
+end)
+
+
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -259,6 +267,7 @@ hl.device({
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+hl.bind("Super_L", hl.dsp.exec_cmd("uwsm app -- walker"), { release = true })
 
 hl.bind(mainMod .. " + X", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))

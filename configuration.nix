@@ -25,6 +25,7 @@
       ./modules/ironbar.nix
       ./modules/fonts.nix
       ./modules/walker.nix
+      ./modules/discord.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
