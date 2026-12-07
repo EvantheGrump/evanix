@@ -6,6 +6,8 @@
 
 {
 
+  i18n.supportedLocales = [ "en_US.UTF-8/UTF-8" ];
+
   nix.settings = {
     substituters = ["https://nix-gaming.cachix.org"];
     trusted-public-keys = ["nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="];
@@ -20,6 +22,7 @@
       ./modules/hypr/hyprland.nix
       ./modules/kitty.nix
       ./modules/gaming.nix
+      ./modules/ironbar.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

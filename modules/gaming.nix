@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
 
@@ -18,9 +18,9 @@
       enable = true;
     };
 
-
    environment.systemPackages = with pkgs; [
-     gamescope
+      inputs.scopebuddy.packages.${pkgs.stdenv.hostPlatform.system}.default
+      jq
    ];
 
 
