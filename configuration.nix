@@ -23,6 +23,7 @@
       ./modules/kitty.nix
       ./modules/gaming.nix
       ./modules/ironbar.nix
+      ./modules/fonts.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
