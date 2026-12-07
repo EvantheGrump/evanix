@@ -7,7 +7,7 @@
   environment.systemPackages =
     # or home.packages
     [
-      nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.wine-discord-ipc-bridge
+      inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.wine-discord-ipc-bridge
     ]
     # construct a list from the output attrset
     ++ (inputs.nix-gaming.lib.legendaryBuilder pkgs {
