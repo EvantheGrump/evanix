@@ -6,6 +6,9 @@
 
 {
 
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
+
   i18n.supportedLocales = [ "en_US.UTF-8/UTF-8" ];
 
   nix.settings = {
