@@ -10,9 +10,10 @@
 
 
 
-    programs.gamescope = {
-      enable = true;
-    };
+  programs.gamescope = {
+    enable = true;
+    capSysNice = false;
+  };
 
     programs.gamemode = {
       enable = true;
@@ -23,7 +24,8 @@
       jq
    ];
 
-
+   hardware.uinput.enable = true;
+   hardware.steam-hardware.enable = true;
 }
 
 
